@@ -327,7 +327,7 @@
       "caption": "Land in the rocks, or keep flying and run dry?",
       "id": "S15",
       "key": 30,
-      "note": "The boulder field below, held for two seconds with tick only, no narration",
+      "note": "The boulder field below, held for 0.48 seconds with tick only, no narration",
       "set": "boulder-field",
       "size": "high-wide"
     },
