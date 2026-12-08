@@ -1,0 +1,464 @@
+{
+  "countdown": {
+    "critical": 10,
+    "end": 0,
+    "label": "DRAMATIC RECONSTRUCTION",
+    "outcome": "CONTACT",
+    "start": 60,
+    "time_basis": "dramatic_reconstruction"
+  },
+  "edit": [
+    {
+      "at": "f:0",
+      "shot": "S1"
+    },
+    {
+      "at": "f:69",
+      "shot": "S2"
+    },
+    {
+      "at": "f:180",
+      "shot": "S3"
+    },
+    {
+      "at": "f:274",
+      "shot": "S4"
+    },
+    {
+      "at": "f:416",
+      "shot": "S5"
+    },
+    {
+      "at": "f:450",
+      "shot": "S6"
+    },
+    {
+      "at": "f:508",
+      "shot": "S7"
+    },
+    {
+      "at": "f:610",
+      "shot": "S8"
+    },
+    {
+      "at": "f:807",
+      "shot": "S9"
+    },
+    {
+      "at": "f:955",
+      "shot": "S10"
+    },
+    {
+      "at": "f:1071",
+      "shot": "S11"
+    },
+    {
+      "at": "f:1163",
+      "shot": "S12"
+    },
+    {
+      "at": "f:1210",
+      "shot": "S13"
+    },
+    {
+      "at": "f:1287",
+      "shot": "S14"
+    },
+    {
+      "at": "f:1339",
+      "shot": "S15"
+    },
+    {
+      "at": "f:1429",
+      "shot": "S16"
+    },
+    {
+      "at": "f:1462",
+      "shot": "S17"
+    },
+    {
+      "at": "f:1600",
+      "shot": "S18"
+    }
+  ],
+  "end": "f:1826",
+  "facts": [
+    {
+      "claim": "Apollo 11 landed on the Moon on July 20, 1969.",
+      "source": "NASA \u2014 Apollo 11",
+      "support": "NASA's mission overview records the July 20, 1969 landing and the mission's historical context.",
+      "url": "https://www.nasa.gov/mission/apollo-11/"
+    },
+    {
+      "claim": "During the final descent, guidance alarms sounded and Neil Armstrong took manual control of the lunar module.",
+      "source": "NASA \u2014 Apollo 11 Lunar Surface Journal / Flight Journal",
+      "support": "The mission transcript and flight journal document the program alarms and Armstrong's switch to manual control. The first alarm heard was 1202, then 1201, then another 1202 (NASA 50-years feature).",
+      "url": "https://www.nasa.gov/history/alsj/a11/a11trans.html"
+    },
+    {
+      "claim": "Armstrong maneuvered to avoid a boulder-strewn landing area before touching down.",
+      "source": "NASA \u2014 Apollo 11 mission history",
+      "support": "NASA's account of the final descent describes the crew's need to find a clear landing area and Armstrong's manual flying.",
+      "url": "https://www.nasa.gov/mission/apollo-11/"
+    },
+    {
+      "claim": "At about 100 feet, the fuel quantity warning light came on, indicating only 5% fuel remaining, giving about 90 seconds of hover time left. With 60 seconds of fuel remaining, they were down to about 40 feet and dust was obscuring visibility.",
+      "source": "NASA \u2014 50 Years Ago: One Small Step, One Giant Leap",
+      "support": "NASA's account gives the 100-foot warning, the 5% figure, the 90-second hover figure, and the 60-second call at about 40 feet.",
+      "url": "https://www.nasa.gov/feature/50-years-ago-one-small-step-one-giant-leap"
+    },
+    {
+      "claim": "Houston called '60 seconds' then '30 seconds' of fuel left before a mandatory abort, and Armstrong shut down the engine with about 20 seconds' worth of fuel remaining in real-time terms.",
+      "source": "Scientific American \u2014 For Neil Armstrong, the First Moon Walker, It Was All about Landing the Eagle",
+      "support": "The account records the 60-second and 30-second calls, and the engine shutdown with about 20 seconds' worth remaining. The calls counted down to the Bingo call: land in 20 seconds or abort (ALSJ transcript annotation).",
+      "url": "https://www.scientificAmerican.com/article/neil-armstrong-apollo-11/"
+    },
+    {
+      "claim": "Mission Control thought at landing there were just 17 seconds of fuel left. Post-mission analysis showed sloshing caused an inaccurate gauge reading. Eagle actually had about 45 seconds of fuel left when it touched down.",
+      "source": "Lunar and Planetary Institute \u2014 Apollo 11 Mission",
+      "support": "LPI records the 17-second real-time estimate, the sloshing explanation, and the post-mission 45-second figure. Do not present the 45-second figure as a call heard at the time.",
+      "url": "https://www.lpi.usra.edu/lunar/missions/apollo/apollo_11/"
+    },
+    {
+      "claim": "The radio call was: 'Houston, Tranquility Base here. The Eagle has landed.'",
+      "source": "NASA \u2014 Apollo 11 transcript",
+      "support": "The call appears in the mission transcript at touchdown.",
+      "url": "https://www.nasa.gov/history/alsj/a11/a11trans.html"
+    },
+    {
+      "claim": "During the descent Aldrin called out altitude readings to Armstrong as the lunar module descended.",
+      "source": "NASA \u2014 Apollo 11 Lunar Surface Journal / Flight Journal",
+      "support": "The mission transcript records Aldrin's altitude and velocity callouts during the final descent. The v2.1 script paraphrases these callouts; it does not quote a specific altitude figure.",
+      "url": "https://www.nasa.gov/history/alsj/a11/a11trans.html"
+    }
+  ],
+  "fps": 30,
+  "fx": [
+    {
+      "at": "f:416",
+      "color": "#FF5A4A",
+      "kind": "flash",
+      "len": 2,
+      "o": 0.28
+    },
+    {
+      "at": "f:955",
+      "color": "#FF5A4A",
+      "kind": "flash",
+      "len": 2,
+      "o": 0.32
+    },
+    {
+      "at": "f:1429",
+      "color": "#8FD9E8",
+      "kind": "flash",
+      "len": 2,
+      "o": 0.42
+    },
+    {
+      "amp": 7,
+      "at": "f:1462",
+      "kind": "shake",
+      "len": 8
+    },
+    {
+      "at": "f:1600",
+      "color": "#F4B860",
+      "kind": "flash",
+      "len": 2,
+      "o": 0.32
+    }
+  ],
+  "gaps": {
+    "word": 0.2,
+    "comma": 0.3,
+    "sentence": 0.45,
+    "question": 0.6
+  },
+  "id": "Apollo11V2.7",
+  "originality": {
+    "difference": "A true 60-second countdown, a rule / cost / choice structure, an Archivist who chose this moment to preserve, and a closing thought about choosing the ground he could land on, rather than a general mission summary or a 20-second triumph cut.",
+    "similar_checked": "Apollo 11 countdown shorts, animated landing reconstructions, and mission-summary videos"
+  },
+  "script": [
+    {
+      "beat": "1 hook",
+      "text": "July twentieth, nineteen sixty-nine. The Eagle is descending toward the Moon, with its fuel nearly gone."
+    },
+    {
+      "beat": "2 rule",
+      "text": "Here is the rule. The computer watches the ground. Armstrong decides. His hands move. The brain is fast. The fuel is not."
+    },
+    {
+      "beat": "3 escalation",
+      "text": "An alarm sounds. Twelve-oh-two. Twelve-oh-one. Houston says go. Armstrong takes manual control. Below him, a field of boulders. He flies on, looking for level ground. Aldrin reads the height."
+    },
+    {
+      "beat": "4 cost",
+      "text": "At one hundred feet, the warning light comes on. Five percent fuel left. Ninety seconds of hover. Then sixty. Then thirty. At thirty seconds, the rule is land or abort. There is no second try."
+    },
+    {
+      "beat": "5 choice",
+      "text": "I have watched this landing a hundred times. I still hold my breath here. Land in the rocks, or keep flying and run dry?"
+    },
+    {
+      "beat": "6 change",
+      "text": "Contact light. Houston, Tranquility Base here. The Eagle has landed."
+    },
+    {
+      "beat": "7 meaning",
+      "text": "The Moon is no longer unreachable, because one man chose the ground he could land on, not the ground he was given."
+    }
+  ],
+  "shots": [
+    {
+      "caption": "The Eagle is descending toward the Moon.",
+      "id": "S1",
+      "key": 12,
+      "note": "Extreme close-up of the archive clock rolling toward sixty",
+      "set": "chronarium-clock",
+      "size": "macro"
+    },
+    {
+      "caption": "The Eagle is descending toward the Moon.",
+      "id": "S2",
+      "key": 20,
+      "note": "The Archivist opens a vertical archive slot labeled 20 JUL 1969",
+      "set": "chronarium",
+      "size": "wide"
+    },
+    {
+      "caption": "Here is the rule.",
+      "id": "S3",
+      "key": 18,
+      "note": "Cyan diagram: computer watches ground, Armstrong decides, hands move",
+      "set": "chronarium-schematic",
+      "size": "schematic"
+    },
+    {
+      "caption": "His hands move.",
+      "id": "S4",
+      "key": 18,
+      "note": "An original silhouetted hand rests on the control switch, not yet moving",
+      "set": "manual-control",
+      "size": "close"
+    },
+    {
+      "caption": "An alarm sounds.",
+      "id": "S5",
+      "key": 24,
+      "note": "Tight shot of the Eagle against black sky, cratered horizon out of frame; red program-alarm light flashing at panel edge (shock cut, 34 frames \u2014 reads in one glance)",
+      "set": "moon-descent",
+      "size": "close"
+    },
+    {
+      "caption": "Twelve-oh-two. Twelve-oh-one.",
+      "id": "S6",
+      "key": 14,
+      "note": "A program alarm lights on the guidance panel",
+      "set": "guidance-console",
+      "size": "insert"
+    },
+    {
+      "caption": "Armstrong takes manual control.",
+      "id": "S7",
+      "key": 18,
+      "note": "An original silhouetted hand pulls the control switch",
+      "set": "manual-control",
+      "size": "close"
+    },
+    {
+      "caption": "Below him, a field of boulders.",
+      "id": "S8",
+      "key": 22,
+      "note": "The module's shadow sweeps across a field of boulders",
+      "set": "boulder-field",
+      "size": "high-wide"
+    },
+    {
+      "caption": "Five percent fuel left.",
+      "id": "S9",
+      "key": 16,
+      "note": "Fuel gauge needle falling to 5 percent, warning light on",
+      "set": "fuel-gauge",
+      "size": "macro"
+    },
+    {
+      "caption": "Then sixty. Then thirty.",
+      "id": "S10",
+      "key": 18,
+      "note": "Fuel schematic: 90, then 60, then 30, in amber turning to red",
+      "set": "fuel-schematic",
+      "size": "schematic"
+    },
+    {
+      "caption": "At thirty seconds, the rule is land or abort.",
+      "id": "S11",
+      "key": 22,
+      "note": "The descent engine pushes a bright plume toward the lunar dust; the dust is shown, not spoken (the line \"The engine stirs dust.\" was cut in v2.3)",
+      "set": "engine-dust",
+      "size": "low-wide"
+    },
+    {
+      "caption": "There is no second try.",
+      "id": "S12",
+      "key": 18,
+      "note": "Dust haze, rocks sticking up through it as reference points",
+      "set": "dust-haze",
+      "size": "close"
+    },
+    {
+      "caption": "I have watched this landing a hundred times.",
+      "id": "S13",
+      "key": 24,
+      "note": "The Archivist, waist-up, timer still visible, face the brightest shape",
+      "set": "chronarium",
+      "size": "medium"
+    },
+    {
+      "caption": "I still hold my breath here.",
+      "id": "S14",
+      "key": 18,
+      "note": "Close-up of the Archivist's eyes, holding his breath",
+      "set": "chronarium",
+      "size": "close"
+    },
+    {
+      "caption": "Land in the rocks, or keep flying and run dry?",
+      "id": "S15",
+      "key": 30,
+      "note": "The boulder field below, held for two seconds with tick only, no narration",
+      "set": "boulder-field",
+      "size": "high-wide"
+    },
+    {
+      "caption": "Contact light.",
+      "id": "S16",
+      "key": 12,
+      "note": "A contact probe reaches the surface and the blue light snaps on. Hard cut to S17 at f1462, no crossfade \u2014 'light' ends exactly where 'Houston' begins (0.00 s gap).",
+      "set": "contact-light",
+      "size": "macro"
+    },
+    {
+      "caption": "Houston, Tranquility Base here. The Eagle has landed.",
+      "id": "S17",
+      "key": 28,
+      "note": "The Eagle rests on the surface as radio rings cross the sky. Hard cut in at f1462, no crossfade; 8-frame impact shake on the cut.",
+      "set": "tranquility",
+      "size": "wide"
+    },
+    {
+      "caption": "The Moon is no longer unreachable.",
+      "hideCaption": true,
+      "id": "S18",
+      "key": 18,
+      "note": "The Archivist closes the archive; the show mark resolves",
+      "set": "chronarium-end",
+      "size": "title"
+    }
+  ],
+  "slug": "apollo-11-v2.7",
+  "sound": {
+    "clips": {
+      "alarm": [
+        "a spacecraft guidance warning tone, insistent but controlled, no voices",
+        1.4
+      ],
+      "contact": [
+        "a soft metal contact probe tap followed by a clean confirmation chime",
+        0.8
+      ],
+      "engine": [
+        "a distant spacecraft descent engine rumble, no voices",
+        4.0
+      ],
+      "impact": [
+        "a deep soft landing impact with a short tail, no explosion",
+        1.1
+      ],
+      "pulse": [
+        "a low restrained cinematic pressure pulse, no vocals",
+        5.0
+      ],
+      "switch": [
+        "a heavy mechanical toggle switch snapping into place",
+        0.45
+      ],
+      "tick": [
+        "a dry mechanical clock tick, short, no reverb",
+        0.25
+      ]
+    },
+    "events": [
+      [
+        "f:416",
+        "alarm",
+        0.42,
+        "onset",
+        "f:508"
+      ],
+      [
+        "f:556",
+        "switch",
+        0.5,
+        "onset"
+      ],
+      [
+        "f:1071",
+        "engine",
+        0.34,
+        "onset",
+        "f:1210"
+      ],
+      [
+        "f:1429",
+        "contact",
+        0.46,
+        "peak"
+      ],
+      [
+        "f:1462",
+        "impact",
+        0.5,
+        "peak"
+      ]
+    ],
+    "levels": {
+      "music_lu": -12.0,
+      "sfx_lu": -1.5
+    },
+    "music": {
+      "clip": "pulse",
+      "until": "f:1826"
+    },
+    "repeats": [
+      {
+        "at": "f:0",
+        "clip": "tick",
+        "every": 30,
+        "gain": [
+          0.1,
+          0.2
+        ],
+        "n": 61,
+        "pitch": [
+          0.98,
+          1.02
+        ]
+      }
+    ]
+  },
+  "title": [
+    "THE LAST 60 SECONDS",
+    "APOLLO 11: TOUCHDOWN"
+  ],
+  "topic": "Apollo 11's final descent to the Moon",
+  "voice": {
+    "kokoro": {
+      "lang": "a",
+      "speed": 0.9,
+      "voice": "am_michael"
+    },
+    "note": "v2.7: am_michael (American male), the chosen Archivist voice \u2014 a 2-word trim of the fact-fixed v2.6 (which failed duration by 0.31 s: raw 64.03 s, tightened 62.31 s; am_michael at 160 words kept landing 62.2-62.3 s, so the overshoot was systematic). Beat 1: 'with its fuel now nearly gone' -> 'with its fuel nearly gone' (drop 'now'; 17 -> 16 words). Beat 3: 'Aldrin reads the height aloud.' -> 'Aldrin reads the height.' (drop 'aloud'; 30 -> 29 words). Both cuts are adverbs only \u2014 no fact loss, no change to the Choice line or closing line. 158 words total, speed 0.9, same gentler gaps. Do not use ElevenLabs free for a published episode \u2014 it has no commercial rights."
+  }
+}
