@@ -1,0 +1,380 @@
+{
+ "slug": "apollo-11-v2.7",
+ "title": "THE LAST 60 SECONDS APOLLO 11: TOUCHDOWN",
+ "fps": 30,
+ "total": 1826,
+ "segments": [
+  {
+   "shot": "S1",
+   "a": 0,
+   "b": 69,
+   "t0": 0,
+   "t1": 69,
+   "line": "July twentieth, nineteen sixty-nine."
+  },
+  {
+   "shot": "S2",
+   "a": 69,
+   "b": 180,
+   "t0": 0,
+   "t1": 111,
+   "line": "The Eagle is descending toward the Moon, with its fuel nearly gone."
+  },
+  {
+   "shot": "S3",
+   "a": 180,
+   "b": 274,
+   "t0": 0,
+   "t1": 94,
+   "line": "Here is the rule. The computer watches the ground."
+  },
+  {
+   "shot": "S4",
+   "a": 274,
+   "b": 416,
+   "t0": 0,
+   "t1": 142,
+   "line": "Armstrong decides. His hands move. The brain is fast. The fuel is not."
+  },
+  {
+   "shot": "S5",
+   "a": 416,
+   "b": 450,
+   "t0": 0,
+   "t1": 34,
+   "line": "An alarm sounds."
+  },
+  {
+   "shot": "S6",
+   "a": 450,
+   "b": 508,
+   "t0": 0,
+   "t1": 58,
+   "line": "Twelve-oh-two. Twelve-oh-one."
+  },
+  {
+   "shot": "S7",
+   "a": 508,
+   "b": 610,
+   "t0": 0,
+   "t1": 102,
+   "line": "Houston says go. Armstrong takes manual control."
+  },
+  {
+   "shot": "S8",
+   "a": 610,
+   "b": 807,
+   "t0": 0,
+   "t1": 197,
+   "line": "Below him, a field of boulders. He flies on, looking for level ground. Aldrin reads the height."
+  },
+  {
+   "shot": "S9",
+   "a": 807,
+   "b": 955,
+   "t0": 0,
+   "t1": 148,
+   "line": "At one hundred feet, the warning light comes on. Five percent fuel left."
+  },
+  {
+   "shot": "S10",
+   "a": 955,
+   "b": 1071,
+   "t0": 0,
+   "t1": 116,
+   "line": "Ninety seconds of hover. Then sixty. Then thirty."
+  },
+  {
+   "shot": "S11",
+   "a": 1071,
+   "b": 1163,
+   "t0": 0,
+   "t1": 92,
+   "line": "At thirty seconds, the rule is land or abort."
+  },
+  {
+   "shot": "S12",
+   "a": 1163,
+   "b": 1210,
+   "t0": 0,
+   "t1": 47,
+   "line": "There is no second try."
+  },
+  {
+   "shot": "S13",
+   "a": 1210,
+   "b": 1287,
+   "t0": 0,
+   "t1": 77,
+   "line": "I have watched this landing a hundred times."
+  },
+  {
+   "shot": "S14",
+   "a": 1287,
+   "b": 1339,
+   "t0": 0,
+   "t1": 52,
+   "line": "I still hold my breath here."
+  },
+  {
+   "shot": "S15",
+   "a": 1339,
+   "b": 1429,
+   "t0": 0,
+   "t1": 90,
+   "line": "Land in the rocks, or keep flying and run dry?"
+  },
+  {
+   "shot": "S16",
+   "a": 1429,
+   "b": 1462,
+   "t0": 0,
+   "t1": 33,
+   "line": "Contact light."
+  },
+  {
+   "shot": "S17",
+   "a": 1462,
+   "b": 1600,
+   "t0": 0,
+   "t1": 138,
+   "line": "Houston, Tranquility Base here. The Eagle has landed."
+  },
+  {
+   "shot": "S18",
+   "a": 1600,
+   "b": 1826,
+   "t0": 0,
+   "t1": 226,
+   "line": "The Moon is no longer unreachable, because one man chose the ground he could land on, not the ground he was given.",
+   "hideCaption": true
+  }
+ ],
+ "shots": [
+  {
+   "id": "S1",
+   "size": "macro",
+   "key": 12,
+   "len": 69,
+   "first": 0,
+   "line": "July twentieth, nineteen sixty-nine.",
+   "note": "Extreme close-up of the archive clock rolling toward sixty",
+   "hideCaption": false
+  },
+  {
+   "id": "S2",
+   "size": "wide",
+   "key": 20,
+   "len": 111,
+   "first": 69,
+   "line": "The Eagle is descending toward the Moon, with its fuel nearly gone.",
+   "note": "The Archivist opens a vertical archive slot labeled 20 JUL 1969",
+   "hideCaption": false
+  },
+  {
+   "id": "S3",
+   "size": "schematic",
+   "key": 18,
+   "len": 94,
+   "first": 180,
+   "line": "Here is the rule. The computer watches the ground.",
+   "note": "Cyan diagram: computer watches ground, Armstrong decides, hands move",
+   "hideCaption": false
+  },
+  {
+   "id": "S4",
+   "size": "close",
+   "key": 18,
+   "len": 142,
+   "first": 274,
+   "line": "Armstrong decides. His hands move. The brain is fast. The fuel is not.",
+   "note": "An original silhouetted hand rests on the control switch, not yet moving",
+   "hideCaption": false
+  },
+  {
+   "id": "S5",
+   "size": "close",
+   "key": 24,
+   "len": 34,
+   "first": 416,
+   "line": "An alarm sounds.",
+   "note": "Tight shot of the Eagle against black sky, cratered horizon out of frame; red program-alarm light flashing at panel edge (shock cut, 34 frames — reads in one glance)",
+   "hideCaption": false
+  },
+  {
+   "id": "S6",
+   "size": "insert",
+   "key": 14,
+   "len": 58,
+   "first": 450,
+   "line": "Twelve-oh-two. Twelve-oh-one.",
+   "note": "A program alarm lights on the guidance panel",
+   "hideCaption": false
+  },
+  {
+   "id": "S7",
+   "size": "close",
+   "key": 18,
+   "len": 102,
+   "first": 508,
+   "line": "Houston says go. Armstrong takes manual control.",
+   "note": "An original silhouetted hand pulls the control switch",
+   "hideCaption": false
+  },
+  {
+   "id": "S8",
+   "size": "high-wide",
+   "key": 22,
+   "len": 197,
+   "first": 610,
+   "line": "Below him, a field of boulders. He flies on, looking for level ground. Aldrin reads the height.",
+   "note": "The module's shadow sweeps across a field of boulders",
+   "hideCaption": false
+  },
+  {
+   "id": "S9",
+   "size": "macro",
+   "key": 16,
+   "len": 148,
+   "first": 807,
+   "line": "At one hundred feet, the warning light comes on. Five percent fuel left.",
+   "note": "Fuel gauge needle falling to 5 percent, warning light on",
+   "hideCaption": false
+  },
+  {
+   "id": "S10",
+   "size": "schematic",
+   "key": 18,
+   "len": 116,
+   "first": 955,
+   "line": "Ninety seconds of hover. Then sixty. Then thirty.",
+   "note": "Fuel schematic: 90, then 60, then 30, in amber turning to red",
+   "hideCaption": false
+  },
+  {
+   "id": "S11",
+   "size": "low-wide",
+   "key": 22,
+   "len": 92,
+   "first": 1071,
+   "line": "At thirty seconds, the rule is land or abort.",
+   "note": "The descent engine pushes a bright plume toward the lunar dust; the dust is shown, not spoken (the line \"The engine stirs dust.\" was cut in v2.3)",
+   "hideCaption": false
+  },
+  {
+   "id": "S12",
+   "size": "close",
+   "key": 18,
+   "len": 47,
+   "first": 1163,
+   "line": "There is no second try.",
+   "note": "Dust haze, rocks sticking up through it as reference points",
+   "hideCaption": false
+  },
+  {
+   "id": "S13",
+   "size": "medium",
+   "key": 24,
+   "len": 77,
+   "first": 1210,
+   "line": "I have watched this landing a hundred times.",
+   "note": "The Archivist, waist-up, timer still visible, face the brightest shape",
+   "hideCaption": false
+  },
+  {
+   "id": "S14",
+   "size": "close",
+   "key": 18,
+   "len": 52,
+   "first": 1287,
+   "line": "I still hold my breath here.",
+   "note": "Close-up of the Archivist's eyes, holding his breath",
+   "hideCaption": false
+  },
+  {
+   "id": "S15",
+   "size": "high-wide",
+   "key": 30,
+   "len": 90,
+   "first": 1339,
+   "line": "Land in the rocks, or keep flying and run dry?",
+   "note": "The boulder field below, held for two seconds with tick only, no narration",
+   "hideCaption": false
+  },
+  {
+   "id": "S16",
+   "size": "macro",
+   "key": 12,
+   "len": 33,
+   "first": 1429,
+   "line": "Contact light.",
+   "note": "A contact probe reaches the surface and the blue light snaps on. Hard cut to S17 at f1462, no crossfade — 'light' ends exactly where 'Houston' begins (0.00 s gap).",
+   "hideCaption": false
+  },
+  {
+   "id": "S17",
+   "size": "wide",
+   "key": 28,
+   "len": 138,
+   "first": 1462,
+   "line": "Houston, Tranquility Base here. The Eagle has landed.",
+   "note": "The Eagle rests on the surface as radio rings cross the sky. Hard cut in at f1462, no crossfade; 8-frame impact shake on the cut.",
+   "hideCaption": false
+  },
+  {
+   "id": "S18",
+   "size": "title",
+   "key": 18,
+   "len": 226,
+   "first": 1600,
+   "line": "The Moon is no longer unreachable, because one man chose the ground he could land on, not the ground he was given.",
+   "note": "The Archivist closes the archive; the show mark resolves",
+   "hideCaption": true
+  }
+ ],
+ "fx": [
+  {
+   "color": "#FF5A4A",
+   "kind": "flash",
+   "len": 2,
+   "o": 0.28,
+   "f": 416
+  },
+  {
+   "color": "#FF5A4A",
+   "kind": "flash",
+   "len": 2,
+   "o": 0.32,
+   "f": 955
+  },
+  {
+   "color": "#8FD9E8",
+   "kind": "flash",
+   "len": 2,
+   "o": 0.42,
+   "f": 1429
+  },
+  {
+   "amp": 7,
+   "kind": "shake",
+   "len": 8,
+   "f": 1462
+  },
+  {
+   "color": "#F4B860",
+   "kind": "flash",
+   "len": 2,
+   "o": 0.32,
+   "f": 1600
+  }
+ ],
+ "audio": {},
+ "countdown": {
+  "critical": 10,
+  "end": 0,
+  "label": "DRAMATIC RECONSTRUCTION",
+  "outcome": "CONTACT",
+  "start": 60,
+  "time_basis": "dramatic_reconstruction"
+ }
+}
