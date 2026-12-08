@@ -1,0 +1,372 @@
+# Generate The Last 60 Seconds episode — v2.7 (Apollo 11, 60-second format)
+#
+# DRAFT — written 2026-12-08. Not yet in the repo: the GitHub App cannot
+# create .github/ files (403, workflows permission), so Benjamin uploads
+# this file by hand via the GitHub web UI to:
+#   .github/workflows/generate-episode-v2.7.yml
+# It does NOT overwrite the old generate-episode.yml.
+#
+# What this workflow does differently from the old one:
+# - Reads the finished episode from content/episodes/<slug>/ in the repo
+#   instead of generating a brand-new episode from a topic.
+# - Voice is Kokoro-82M (Apache-2.0, no key, no card, CPU), generated in
+#   the run. There is NO ElevenLabs step and NO ELEVENLABS_API_KEY gate.
+# - No OpenCode step at all. The 18-shot composition is built by hand
+#   (see WORKFLOW-TWEAKS-V2.7.md, open item A). If the composition files
+#   are missing, the preflight step fails with a clear message instead
+#   of silently producing something else.
+# - Default mode is stills-only: the first run produces the 18 storyboard
+#   stills and stops, for Muse AI + human review, before any full render.
+#
+# No secrets are required by this workflow. Nothing in it reads
+# OPENCODE_API_KEY, OPENCODE_MODEL or ELEVENLABS_API_KEY.
+#
+# Requirements the run assumes (all open items in WORKFLOW-TWEAKS-V2.7.md):
+# - skills/last-60-animation/studio/src/episodes/apollo-11-v2.7/shots.tsx
+#   and index.tsx exist, and the episode is registered in
+#   src/episodes/index.ts (composition id Apollo11V2-7).
+# - skills/last-60-animation/scripts/voice_kokoro_small.py exists
+#   (Kokoro adapter, faster-whisper "small" alignment).
+# - content/episodes/apollo-11-v2.7/apollo-11-v2.7-episode.json exists
+#   (it does — pushed in commit 014260f9).
+
+name: Generate The Last 60 Seconds Episode (v2.7)
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Episode slug (folder under content/episodes/)"
+        required: true
+        default: "apollo-11-v2.7"
+      mode:
+        description: "stills-only renders the 18 storyboard stills and stops; full-render also renders the 1826-frame master"
+        required: true
+        default: "stills-only"
+        type: choice
+        options:
+          - stills-only
+          - full-render
+
+permissions:
+  contents: read
+
+concurrency:
+  group: last-60-episode-v2.7
+  cancel-in-progress: false
+
+jobs:
+  generate-v2-7:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg python3-venv build-essential espeak-ng \
+            libnspr4 libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 \
+            libdbus-1-3 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 \
+            libxrandr2 libgbm1 libasound2t64
+          # NOTE: espeak-ng is what Kokoro needs at runtime (phonemizer).
+          # On the local VM, apt-get update was very slow and the workaround
+          # was installing the library/data .debs directly (libespeak-ng1,
+          # espeak-ng-data, libsonic0, libpcaudio0). If apt is slow here,
+          # that is the fallback — see WORKFLOW-TWEAKS-V2.7.md.
+
+      - name: Prepare The Last 60 Seconds studio
+        run: bash scripts/setup.sh
+
+      - name: Preflight — composition and voice adapter must exist
+        env:
+          EPISODE: ${{ inputs.episode }}
+        run: |
+          STUDIO="last-60-channel/last-60-studio"
+          SKILL_SCRIPTS="last-60-channel/.claude/skills/last-60-animation/scripts"
+          MISSING=0
+          for f in \
+            "content/episodes/$EPISODE/$EPISODE-episode.json" \
+            "$STUDIO/src/episodes/$EPISODE/shots.tsx" \
+            "$STUDIO/src/episodes/$EPISODE/index.tsx" \
+            "$SKILL_SCRIPTS/voice_kokoro_small.py" ; do
+            if [[ ! -f "$f" ]]; then echo "MISSING: $f"; MISSING=1; fi
+          done
+          if ! grep -q "$EPISODE" "$STUDIO/src/episodes/index.ts"; then
+            echo "MISSING: episode $EPISODE is not registered in $STUDIO/src/episodes/index.ts"
+            MISSING=1
+          fi
+          if [[ "$MISSING" -eq 1 ]]; then
+            echo "The v2.7 composition or the Kokoro adapter is not in the repo yet."
+            echo "See WORKFLOW-TWEAKS-V2.7.md, open items A and D. Nothing was rendered."
+            exit 1
+          fi
+          echo "Preflight passed."
+
+      - name: Stage episode files into the studio
+        env:
+          EPISODE: ${{ inputs.episode }}
+        run: |
+          STUDIO="last-60-channel/last-60-studio"
+          mkdir -p "$STUDIO/src/episodes/$EPISODE" "$STUDIO/out/$EPISODE"
+          cp "content/episodes/$EPISODE/$EPISODE-episode.json" \
+             "$STUDIO/src/episodes/$EPISODE/episode.json"
+          # The committed words.json is the verified reference take
+          # (60.88 s tightened, 158 entries, 0 zero-duration). The voice
+          # step below regenerates it in this run; keep the reference
+          # beside it so the validation step can compare durations.
+          cp "content/episodes/$EPISODE/words.json" \
+             "$STUDIO/out/$EPISODE/words_reference.json"
+          cp "content/episodes/$EPISODE/words.json" \
+             "$STUDIO/src/episodes/$EPISODE/words.json"
+
+      - name: Install Kokoro voice dependencies (CPU)
+        run: |
+          VENV="last-60-channel/.venv/bin/pip"
+          # CPU-only torch first, so kokoro does not pull the GPU build.
+          "$VENV" install --upgrade pip
+          "$VENV" install torch --index-url https://download.pytorch.org/whl/cpu
+          "$VENV" install "kokoro>=0.9.4" soundfile faster-whisper numpy pillow
+          # Pin av AFTER faster-whisper: av 19.x removed the
+          # `metadata_errors` argument faster-whisper 1.2.1 passes to
+          # av.open(), and a fresh install breaks at transcribe time.
+          # av 14.2.0 has a cp312 wheel. Do not let this float.
+          "$VENV" install "av==14.2.0"
+
+      - name: Generate voice with Kokoro (am_michael, speed 0.9)
+        env:
+          EPISODE: ${{ inputs.episode }}
+        run: |
+          # Runs from the studio folder: wi.py resolves the studio from
+          # the working directory, and voice_kokoro_small.py is found by
+          # its own path. The adapter reads script, gaps and voice.kokoro
+          # from episode.json, generates with Kokoro-82M, aligns with
+          # faster-whisper "small", tightens pauses, and writes
+          # public/<slug>/voice.wav, public/<slug>/voice_raw.wav,
+          # src/episodes/<slug>/words.json and out/<slug>/words_raw.json.
+          # Expected settings for apollo-11-v2.7 (from episode.json):
+          # voice am_michael, speed 0.9, lang a; gaps word 0.20, comma
+          # 0.30, sentence 0.45, question 0.60.
+          # First run downloads the Kokoro voices (~82M params) and the
+          # faster-whisper "small" model (~466 MB) from Hugging Face;
+          # no key or account is needed for either.
+          cd last-60-channel/last-60-studio
+          ../.venv/bin/python \
+            ../.claude/skills/last-60-animation/scripts/voice_kokoro_small.py \
+            "$EPISODE"
+
+      - name: Validate voice take (duration + word timings)
+        env:
+          EPISODE: ${{ inputs.episode }}
+        run: |
+          # Gates the whole run: no stills from a bad take. A fresh
+          # Kokoro take varies in pacing run to run, so the duration
+          # and timing checks are re-run here, not assumed from the
+          # local take. Pass range 58-62 s tightened, matching the
+          # local v2.7 take (60.88 s). If this fails, fix the script
+          # length and re-run; do not storyboard on a failing take.
+          cd last-60-channel/last-60-studio
+          ../.venv/bin/python - "$EPISODE" <<'PY'
+          import json, subprocess, sys
+          from pathlib import Path
+          slug = sys.argv[1]
+          ep = json.loads(Path(f"src/episodes/{slug}/episode.json").read_text())
+          words = json.loads(Path(f"src/episodes/{slug}/words.json").read_text())
+          expected = sum(len(b["text"].split()) for b in ep["script"])
+          dur = float(subprocess.run(
+              ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+               "-of", "csv=p=0", f"public/{slug}/voice.wav"],
+              capture_output=True, text=True, check=True).stdout.strip())
+          errors = []
+          if len(words) != expected:
+              errors.append(f"words.json has {len(words)} entries, script has {expected} words")
+          if any(not w.get("w") for w in words):
+              errors.append("words.json has empty word entries")
+          zero = [w["w"] for w in words if w["e"] <= w["s"]]
+          if zero:
+              errors.append(f"zero-duration words: {zero}")
+          if any(words[i]["s"] < words[i-1]["s"] for i in range(1, len(words))):
+              errors.append("words.json is not monotonic")
+          if not 58.0 <= dur <= 62.0:
+              errors.append(f"tightened voice is {dur:.2f} s, outside the 58-62 s pass range")
+          if errors:
+              print("Voice validation failed:")
+              for e in errors:
+                  print(f"- {e}")
+              raise SystemExit(1)
+          print(f"Voice OK: {dur:.2f} s, {len(words)} words, 0 zero-duration, monotonic.")
+          PY
+
+      - name: Build timeline from episode + word timings
+        env:
+          EPISODE: ${{ inputs.episode }}
+        run: |
+          # plan.py resolves the edit cues against words.json and writes
+          # src/episodes/<slug>/timeline.json (which the engine reads)
+          # and out/<slug>/shotlist.md. It also fixes the master length
+          # from the episode's "end" cue (v2.7: f:1826, 60.88 s).
+          cd last-60-channel/last-60-studio
+          ../.venv/bin/python \
+            ../.claude/skills/last-60-animation/scripts/plan.py \
+            "$EPISODE"
+
+      - name: Render the 18 storyboard stills
+        env:
+          EPISODE: ${{ inputs.episode }}
+        run: |
+          # One still per shot at its midpoint frame, from the main
+          # composition (stills.mjs --frames renders exact frames of
+          # the film; the Board composition is a separate one-frame-
+          # per-shot gate — see WORKFLOW-TWEAKS-V2.7.md).
+          # Midpoints of the v2.7 edit list (f:0, 69, 180, 274, 416,
+          # 450, 508, 610, 807, 955, 1071, 1163, 1210, 1287, 1339, 1429,
+          # 1462, 1600, end f:1826), verified against
+          # apollo-11-v2.7-storyboard.md — do not guess these:
+          #   S1 f34, S2 f124, S3 f227, S4 f345, S5 f433, S6 f479,
+          #   S7 f559, S8 f708, S9 f881, S10 f1013, S11 f1117,
+          #   S12 f1186, S13 f1248, S14 f1313, S15 f1384, S16 f1445,
+          #   S17 f1531, S18 f1713.
+          # Full resolution (--scale 1.0 = 1080x1920). If any of these
+          # frames changes with the edit list, recompute the midpoints
+          # from the storyboard, do not keep stale numbers.
+          cd last-60-channel/last-60-studio
+          node ../.claude/skills/last-60-animation/scripts/stills.mjs \
+            "$EPISODE" --frames \
+            34 124 227 345 433 479 559 708 881 1013 1117 1186 \
+            1248 1313 1384 1445 1531 1713 \
+            --scale 1.0
+          ls -l "out/$EPISODE/frames/"
+
+      - name: Render the 1826-frame master (full-render only)
+        if: inputs.mode == 'full-render'
+        env:
+          EPISODE: ${{ inputs.episode }}
+        run: |
+          # master.py renders the Apollo11V2-7 composition with Remotion
+          # (1080x1920, 30 fps, 1826 frames), then normalises the mix
+          # to -14 LUFS with true peaks under -1 dBTP (two-pass loudnorm)
+          # and writes out/<slug>/<slug>-final.mp4 + report.json.
+          # Render time on a free CPU runner is unmeasured — this is
+          # the biggest schedule risk in the run (see
+          # WORKFLOW-TWEAKS-V2.7.md). If it times out, re-run in
+          # stills-only mode first to confirm the stills, then retry
+          # the render with master.py --concurrency 2.
+          cd last-60-channel/last-60-studio
+          ../.venv/bin/python \
+            ../.claude/skills/last-60-animation/scripts/master.py \
+            "$EPISODE"
+
+      - name: Validate master (full-render only)
+        if: inputs.mode == 'full-render'
+        env:
+          EPISODE: ${{ inputs.episode }}
+        run: |
+          # Deliberately NOT scripts/validate-output.sh: that script
+          # hardcodes the old 18-22 s duration check and would fail a
+          # 60.88 s v2.7 master. This check uses the v2.7 ranges.
+          STUDIO="last-60-channel/last-60-studio"
+          FINAL="$STUDIO/out/$EPISODE/$EPISODE-final.mp4"
+          REPORT="$STUDIO/out/$EPISODE/report.json"
+          EPJSON="$STUDIO/src/episodes/$EPISODE/episode.json"
+          [[ -f "$FINAL" ]] || { echo "MISSING: $FINAL"; exit 1; }
+          [[ -f "$REPORT" ]] || { echo "MISSING: $REPORT"; exit 1; }
+          DURATION="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$FINAL")"
+          WIDTH="$(ffprobe -v error -select_streams v:0 -show_entries stream=width -of csv=p=0 "$FINAL")"
+          HEIGHT="$(ffprobe -v error -select_streams v:0 -show_entries stream=height -of csv=p=0 "$FINAL")"
+          FPS="$(ffprobe -v error -select_streams v:0 -show_entries stream=r_frame_rate -of csv=p=0 "$FINAL")"
+          VCODEC="$(ffprobe -v error -select_streams v:0 -show_entries stream=codec_name -of csv=p=0 "$FINAL")"
+          ACODEC="$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 "$FINAL" || true)"
+          python3 - "$DURATION" "$WIDTH" "$HEIGHT" "$FPS" "$VCODEC" "$ACODEC" "$REPORT" "$EPJSON" <<'PY'
+          import json, sys
+          from pathlib import Path
+          duration = float(sys.argv[1])
+          width, height = int(sys.argv[2]), int(sys.argv[3])
+          fps, vcodec, acodec = sys.argv[4], sys.argv[5], sys.argv[6]
+          report = json.loads(Path(sys.argv[7]).read_text())
+          episode = json.loads(Path(sys.argv[8]).read_text())
+          errors = []
+          if not 58.0 <= duration <= 62.0:
+              errors.append(f"duration {duration:.2f}s is outside the 58-62s v2.7 target")
+          if (width, height) != (1080, 1920):
+              errors.append(f"resolution is {width}x{height}, expected 1080x1920")
+          if fps not in ("30/1", "30"):
+              errors.append(f"frame rate is {fps}, expected 30 fps")
+          if vcodec != "h264":
+              errors.append(f"video codec is {vcodec}, expected h264")
+          if not acodec:
+              errors.append("audio stream is missing")
+          if abs(float(report.get("lufs", -99)) + 14.0) > 0.6:
+              errors.append(f"loudness is {report.get('lufs')} LUFS, expected about -14 LUFS")
+          if float(report.get("true_peak_dbtp", 99)) > -1.0:
+              errors.append(f"true peak is {report.get('true_peak_dbtp')} dBTP, expected <= -1 dBTP")
+          if not episode.get("facts"):
+              errors.append("episode.json has no sourced facts")
+          if not episode.get("countdown"):
+              errors.append("episode.json has no countdown metadata")
+          if errors:
+              print("Master validation failed:")
+              for e in errors:
+                  print(f"- {e}")
+              raise SystemExit(1)
+          print("Master validation passed: 1080x1920, 30 fps, 58-62 s, h264, audio, -14 LUFS, facts, countdown.")
+          PY
+
+      - name: Write run summary
+        if: always()
+        env:
+          EPISODE: ${{ inputs.episode }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          {
+            echo "## The Last 60 Seconds episode run (v2.7)"
+            echo
+            echo "- Episode: $EPISODE (reads content/episodes/$EPISODE in the repo — nothing is generated from a topic)"
+            echo "- Mode: $MODE"
+            echo "- Voice: Kokoro-82M, am_michael, speed 0.9 (no key, no card; ElevenLabs is not used)"
+            echo "- Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo "- Stills artifact: last-60-v2.7-stills-${{ github.run_number }}"
+            echo "- Master artifact (full-render only): last-60-v2.7-master-${{ github.run_number }}"
+            echo "- Approval model: stills first, then Muse AI and human artifact review"
+            echo
+            echo "A successful workflow exit is NOT approval. Benjamin gives final human approval before publishing."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload storyboard stills
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: last-60-v2.7-stills-${{ github.run_number }}
+          path: |
+            last-60-channel/last-60-studio/out/${{ inputs.episode }}/frames/
+            last-60-channel/last-60-studio/out/${{ inputs.episode }}/shotlist.md
+            last-60-channel/last-60-studio/src/episodes/${{ inputs.episode }}/timeline.json
+            last-60-channel/last-60-studio/src/episodes/${{ inputs.episode }}/episode.json
+            last-60-channel/last-60-studio/src/episodes/${{ inputs.episode }}/words.json
+            last-60-channel/last-60-studio/out/${{ inputs.episode }}/words_reference.json
+            content/episodes/${{ inputs.episode }}/apollo-11-v2.7-storyboard.md
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Upload master (full-render only)
+        if: inputs.mode == 'full-render'
+        uses: actions/upload-artifact@v4
+        with:
+          name: last-60-v2.7-master-${{ github.run_number }}
+          path: |
+            last-60-channel/last-60-studio/out/${{ inputs.episode }}/apollo-11-v2.7-final.mp4
+            last-60-channel/last-60-studio/out/${{ inputs.episode }}/report.json
+          if-no-files-found: warn
+          retention-days: 14
+          
