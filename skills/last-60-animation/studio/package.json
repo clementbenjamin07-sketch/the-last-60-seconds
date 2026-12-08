@@ -1,0 +1,24 @@
+{
+  "name": "last-60-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Last 60 Seconds: original vertical countdown animation studio. Every frame is SVG drawn in code with Remotion.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts --port 3430",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.549",
+    "@remotion/cli": "4.0.549",
+    "@remotion/fonts": "4.0.549",
+    "@remotion/google-fonts": "4.0.549",
+    "@remotion/renderer": "4.0.549",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "19.0.0",
+    "typescript": "5.8.2"
+  }
+}

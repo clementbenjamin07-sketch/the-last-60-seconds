@@ -1,0 +1,229 @@
+{
+ "slug": "apollo-11",
+ "title": "THE LAST 60 SECONDS APOLLO 11: TOUCHDOWN",
+ "fps": 30,
+ "total": 600,
+ "segments": [
+  {
+   "shot": "S1",
+   "a": 0,
+   "b": 45,
+   "t0": 0,
+   "t1": 45,
+   "line": "July twentieth, nineteen sixty-nine."
+  },
+  {
+   "shot": "S2",
+   "a": 45,
+   "b": 105,
+   "t0": 0,
+   "t1": 60,
+   "line": "The Eagle is falling toward the Moon."
+  },
+  {
+   "shot": "S3",
+   "a": 105,
+   "b": 165,
+   "t0": 0,
+   "t1": 60,
+   "line": "Guidance alarms scream."
+  },
+  {
+   "shot": "S4",
+   "a": 165,
+   "b": 225,
+   "t0": 0,
+   "t1": 60,
+   "line": "The crew switches modes."
+  },
+  {
+   "shot": "S5",
+   "a": 225,
+   "b": 285,
+   "t0": 0,
+   "t1": 60,
+   "line": "Armstrong takes manual control."
+  },
+  {
+   "shot": "S6",
+   "a": 285,
+   "b": 360,
+   "t0": 0,
+   "t1": 75,
+   "line": "Below him: a field of boulders."
+  },
+  {
+   "shot": "S7",
+   "a": 360,
+   "b": 435,
+   "t0": 0,
+   "t1": 75,
+   "line": "He flies on. Seconds left. The engine stirs dust."
+  },
+  {
+   "shot": "S8",
+   "a": 435,
+   "b": 480,
+   "t0": 0,
+   "t1": 45,
+   "line": "Contact light."
+  },
+  {
+   "shot": "S9",
+   "a": 480,
+   "b": 555,
+   "t0": 0,
+   "t1": 75,
+   "line": "Houston, Tranquility Base here. The Eagle has landed."
+  },
+  {
+   "shot": "S10",
+   "a": 555,
+   "b": 600,
+   "t0": 0,
+   "t1": 45,
+   "line": "The Moon is no longer unreachable.",
+   "hideCaption": true
+  }
+ ],
+ "shots": [
+  {
+   "id": "S1",
+   "size": "macro",
+   "key": 12,
+   "len": 45,
+   "first": 0,
+   "line": "July twentieth, nineteen sixty-nine.",
+   "note": "Extreme close-up of the archive clock rolling toward twenty",
+   "hideCaption": false
+  },
+  {
+   "id": "S2",
+   "size": "wide",
+   "key": 20,
+   "len": 60,
+   "first": 45,
+   "line": "The Eagle is falling toward the Moon.",
+   "note": "The Archivist opens a vertical archive slot labeled 20 JUL 1969",
+   "hideCaption": false
+  },
+  {
+   "id": "S3",
+   "size": "wide",
+   "key": 24,
+   "len": 60,
+   "first": 105,
+   "line": "Guidance alarms scream.",
+   "note": "The Eagle descends through a black sky toward a cratered horizon",
+   "hideCaption": false
+  },
+  {
+   "id": "S4",
+   "size": "insert",
+   "key": 14,
+   "len": 60,
+   "first": 165,
+   "line": "The crew switches modes.",
+   "note": "A red program alarm flashes on the guidance panel",
+   "hideCaption": false
+  },
+  {
+   "id": "S5",
+   "size": "close",
+   "key": 18,
+   "len": 60,
+   "first": 225,
+   "line": "Armstrong takes manual control.",
+   "note": "An original silhouetted hand pulls the control switch",
+   "hideCaption": false
+  },
+  {
+   "id": "S6",
+   "size": "high-wide",
+   "key": 22,
+   "len": 75,
+   "first": 285,
+   "line": "Below him: a field of boulders.",
+   "note": "The module's shadow sweeps across a field of boulders",
+   "hideCaption": false
+  },
+  {
+   "id": "S7",
+   "size": "low-wide",
+   "key": 22,
+   "len": 75,
+   "first": 360,
+   "line": "He flies on. Seconds left. The engine stirs dust.",
+   "note": "The descent engine pushes a bright plume toward the lunar dust",
+   "hideCaption": false
+  },
+  {
+   "id": "S8",
+   "size": "macro",
+   "key": 12,
+   "len": 45,
+   "first": 435,
+   "line": "Contact light.",
+   "note": "A contact probe reaches the surface and the blue light snaps on",
+   "hideCaption": false
+  },
+  {
+   "id": "S9",
+   "size": "wide",
+   "key": 28,
+   "len": 75,
+   "first": 480,
+   "line": "Houston, Tranquility Base here. The Eagle has landed.",
+   "note": "The Eagle rests on the surface as radio rings cross the sky",
+   "hideCaption": false
+  },
+  {
+   "id": "S10",
+   "size": "title",
+   "key": 18,
+   "len": 45,
+   "first": 555,
+   "line": "The Moon is no longer unreachable.",
+   "note": "The Archivist closes the archive; the show mark resolves",
+   "hideCaption": true
+  }
+ ],
+ "fx": [
+  {
+   "kind": "flash",
+   "color": "#FF5A4A",
+   "o": 0.28,
+   "len": 2,
+   "f": 165
+  },
+  {
+   "kind": "flash",
+   "color": "#8FD9E8",
+   "o": 0.42,
+   "len": 2,
+   "f": 435
+  },
+  {
+   "kind": "shake",
+   "amp": 7,
+   "len": 8,
+   "f": 480
+  },
+  {
+   "kind": "flash",
+   "color": "#F4B860",
+   "o": 0.32,
+   "len": 2,
+   "f": 555
+  }
+ ],
+ "audio": {},
+ "countdown": {
+  "start": 20,
+  "end": 0,
+  "critical": 5,
+  "time_basis": "dramatic_reconstruction",
+  "label": "DRAMATIC RECONSTRUCTION",
+  "outcome": "CONTACT"
+ }
+}

@@ -1,0 +1,6 @@
+id,topic,status,priority,fact_source,notes
+ep001,Apollo 11's final descent to the Moon,idea,high,https://www.nasa.gov/mission/apollo-11/,Original seed episode included
+ep002,Apollo 13's command module power-up,idea,normal,https://www.nasa.gov/mission/apollo-13/,Dramatic reconstruction required
+ep003,The Wright brothers' first powered flight,idea,normal,https://www.nasa.gov/history/100-years-ago-the-wright-brothers-first-flight/,Short documented event; verify timing before using a documented countdown
+ep004,The first transmission from TIROS-1,idea,normal,https://www.nasa.gov/mission/tiros-1/,Scientific turning point; verify exact sequence
+ep005,The fall of the Berlin Wall,idea,normal,,Historical topic; choose one specific human turning point and source it

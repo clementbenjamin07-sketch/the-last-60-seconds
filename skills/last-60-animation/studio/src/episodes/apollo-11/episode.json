@@ -1,0 +1,349 @@
+{
+  "id": "Apollo11",
+  "slug": "apollo-11",
+  "fps": 30,
+  "topic": "Apollo 11's final descent to the Moon",
+  "title": [
+    "THE LAST 60 SECONDS",
+    "APOLLO 11: TOUCHDOWN"
+  ],
+  "countdown": {
+    "start": 20,
+    "end": 0,
+    "critical": 5,
+    "time_basis": "dramatic_reconstruction",
+    "label": "DRAMATIC RECONSTRUCTION",
+    "outcome": "CONTACT"
+  },
+  "script": [
+    {
+      "beat": "1 hinge",
+      "text": "July twentieth, nineteen sixty-nine."
+    },
+    {
+      "beat": "2 lock",
+      "text": "The Eagle is falling toward the Moon."
+    },
+    {
+      "beat": "3 pressure",
+      "text": "Guidance alarms scream."
+    },
+    {
+      "beat": "3 pressure",
+      "text": "The crew switches modes."
+    },
+    {
+      "beat": "3 pressure",
+      "text": "Armstrong takes manual control."
+    },
+    {
+      "beat": "3 pressure",
+      "text": "Below him: a field of boulders."
+    },
+    {
+      "beat": "4 convergence",
+      "text": "He flies on, hunting for level ground."
+    },
+    {
+      "beat": "4 convergence",
+      "text": "Seconds left. The engine stirs dust."
+    },
+    {
+      "beat": "5 change",
+      "text": "Contact light. Houston, Tranquility Base here. The Eagle has landed."
+    },
+    {
+      "beat": "5 meaning",
+      "text": "The Moon is no longer unreachable."
+    }
+  ],
+  "facts": [
+    {
+      "claim": "Apollo 11 landed on the Moon on July 20, 1969.",
+      "source": "NASA — Apollo 11",
+      "url": "https://www.nasa.gov/mission/apollo-11/",
+      "support": "NASA's mission overview records the July 20, 1969 landing and the mission's historical context."
+    },
+    {
+      "claim": "During the final descent, guidance alarms sounded and Neil Armstrong took manual control of the lunar module.",
+      "source": "NASA — Apollo 11 Lunar Surface Journal / Flight Journal",
+      "url": "https://www.nasa.gov/history/alsj/a11/a11trans.html",
+      "support": "The mission transcript and flight journal document the 1201/1202 program alarms and Armstrong's switch to manual control."
+    },
+    {
+      "claim": "Armstrong maneuvered to avoid a boulder-strewn landing area before touching down.",
+      "source": "NASA — Apollo 11 mission history",
+      "url": "https://www.nasa.gov/mission/apollo-11/",
+      "support": "NASA's account of the final descent describes the crew's need to find a clear landing area and Armstrong's manual flying."
+    },
+    {
+      "claim": "The radio call was: 'Houston, Tranquility Base here. The Eagle has landed.'",
+      "source": "NASA — Apollo 11 transcript",
+      "url": "https://www.nasa.gov/history/alsj/a11/a11trans.html",
+      "support": "The call appears in the mission transcript at touchdown."
+    }
+  ],
+  "originality": {
+    "similar_checked": "Apollo 11 countdown shorts, animated landing reconstructions, and mission-summary videos",
+    "difference": "An original Archivist/Chronarium frame, a pressure-led vertical edit, and a closing thought about reachability rather than a general mission summary."
+  },
+  "voice": {
+    "settings": {
+      "stability": 0.42,
+      "similarity_boost": 0.78,
+      "style": 0.28,
+      "use_speaker_boost": true
+    }
+  },
+  "gaps": {
+    "word": 0.1,
+    "comma": 0.16,
+    "sentence": 0.24,
+    "question": 0.35
+  },
+  "shots": [
+    {
+      "id": "S1",
+      "size": "macro",
+      "set": "chronarium-clock",
+      "key": 12,
+      "note": "Extreme close-up of the archive clock rolling toward twenty",
+      "caption": "July twentieth, nineteen sixty-nine."
+    },
+    {
+      "id": "S2",
+      "size": "wide",
+      "set": "chronarium",
+      "key": 20,
+      "note": "The Archivist opens a vertical archive slot labeled 20 JUL 1969",
+      "caption": "The Eagle is falling toward the Moon."
+    },
+    {
+      "id": "S3",
+      "size": "wide",
+      "set": "moon-descent",
+      "key": 24,
+      "note": "The Eagle descends through a black sky toward a cratered horizon",
+      "caption": "Guidance alarms scream."
+    },
+    {
+      "id": "S4",
+      "size": "insert",
+      "set": "guidance-console",
+      "key": 14,
+      "note": "A red program alarm flashes on the guidance panel",
+      "caption": "The crew switches modes."
+    },
+    {
+      "id": "S5",
+      "size": "close",
+      "set": "manual-control",
+      "key": 18,
+      "note": "An original silhouetted hand pulls the control switch",
+      "caption": "Armstrong takes manual control."
+    },
+    {
+      "id": "S6",
+      "size": "high-wide",
+      "set": "boulder-field",
+      "key": 22,
+      "note": "The module's shadow sweeps across a field of boulders",
+      "caption": "Below him: a field of boulders."
+    },
+    {
+      "id": "S7",
+      "size": "low-wide",
+      "set": "engine-dust",
+      "key": 22,
+      "note": "The descent engine pushes a bright plume toward the lunar dust",
+      "caption": "He flies on. Seconds left. The engine stirs dust."
+    },
+    {
+      "id": "S8",
+      "size": "macro",
+      "set": "contact-light",
+      "key": 12,
+      "note": "A contact probe reaches the surface and the blue light snaps on",
+      "caption": "Contact light."
+    },
+    {
+      "id": "S9",
+      "size": "wide",
+      "set": "tranquility",
+      "key": 28,
+      "note": "The Eagle rests on the surface as radio rings cross the sky",
+      "caption": "Houston, Tranquility Base here. The Eagle has landed."
+    },
+    {
+      "id": "S10",
+      "size": "title",
+      "set": "chronarium-end",
+      "key": 18,
+      "note": "The Archivist closes the archive; the show mark resolves",
+      "caption": "The Moon is no longer unreachable.",
+      "hideCaption": true
+    }
+  ],
+  "edit": [
+    {
+      "shot": "S1",
+      "at": "f:0"
+    },
+    {
+      "shot": "S2",
+      "at": "f:45"
+    },
+    {
+      "shot": "S3",
+      "at": "f:105"
+    },
+    {
+      "shot": "S4",
+      "at": "f:165"
+    },
+    {
+      "shot": "S5",
+      "at": "f:225"
+    },
+    {
+      "shot": "S6",
+      "at": "f:285"
+    },
+    {
+      "shot": "S7",
+      "at": "f:360"
+    },
+    {
+      "shot": "S8",
+      "at": "f:435"
+    },
+    {
+      "shot": "S9",
+      "at": "f:480"
+    },
+    {
+      "shot": "S10",
+      "at": "f:555"
+    }
+  ],
+  "end": "f:600",
+  "fx": [
+    {
+      "at": "f:165",
+      "kind": "flash",
+      "color": "#FF5A4A",
+      "o": 0.28,
+      "len": 2
+    },
+    {
+      "at": "f:435",
+      "kind": "flash",
+      "color": "#8FD9E8",
+      "o": 0.42,
+      "len": 2
+    },
+    {
+      "at": "f:480",
+      "kind": "shake",
+      "amp": 7,
+      "len": 8
+    },
+    {
+      "at": "f:555",
+      "kind": "flash",
+      "color": "#F4B860",
+      "o": 0.32,
+      "len": 2
+    }
+  ],
+  "sound": {
+    "clips": {
+      "tick": [
+        "a dry mechanical clock tick, short, no reverb",
+        0.25
+      ],
+      "pulse": [
+        "a low restrained cinematic pressure pulse, no vocals",
+        5.0
+      ],
+      "alarm": [
+        "a spacecraft guidance warning tone, insistent but controlled, no voices",
+        1.4
+      ],
+      "switch": [
+        "a heavy mechanical toggle switch snapping into place",
+        0.45
+      ],
+      "engine": [
+        "a distant spacecraft descent engine rumble, no voices",
+        4.0
+      ],
+      "contact": [
+        "a soft metal contact probe tap followed by a clean confirmation chime",
+        0.8
+      ],
+      "impact": [
+        "a deep soft landing impact with a short tail, no explosion",
+        1.1
+      ]
+    },
+    "events": [
+      [
+        "f:180",
+        "alarm",
+        0.42,
+        "onset",
+        "f:238"
+      ],
+      [
+        "f:246",
+        "switch",
+        0.5,
+        "onset"
+      ],
+      [
+        "f:375",
+        "engine",
+        0.34,
+        "onset",
+        "f:478"
+      ],
+      [
+        "f:442",
+        "contact",
+        0.46,
+        "peak"
+      ],
+      [
+        "f:480",
+        "impact",
+        0.5,
+        "peak"
+      ]
+    ],
+    "repeats": [
+      {
+        "at": "f:0",
+        "clip": "tick",
+        "n": 20,
+        "every": 30,
+        "gain": [
+          0.1,
+          0.2
+        ],
+        "pitch": [
+          0.98,
+          1.02
+        ]
+      }
+    ],
+    "music": {
+      "clip": "pulse",
+      "until": "f:552"
+    },
+    "levels": {
+      "sfx_lu": -1.5,
+      "music_lu": -12.0
+    }
+  }
+}

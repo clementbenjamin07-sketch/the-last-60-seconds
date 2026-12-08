@@ -1,0 +1,7 @@
+last-60-channel/
+.env
+.env.*
+**/node_modules/
+**/out/
+**/__pycache__/
+*.pyc
