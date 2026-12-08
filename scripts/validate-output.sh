@@ -55,8 +55,10 @@ report = json.loads(Path(sys.argv[7]).read_text(encoding='utf-8'))
 episode = json.loads(Path(sys.argv[8]).read_text(encoding='utf-8'))
 errors = []
 
-if not 18.0 <= duration <= 22.0:
-    errors.append(f'duration {duration:.2f}s is outside the 18-22s Last 60 target')
+# Duration targets: the seed format is an 18-22s vertical cut, while the
+# v2.7 true-60s format is a 58-62s master. Accept either range.
+if not (18.0 <= duration <= 22.0 or 58.0 <= duration <= 62.0):
+    errors.append(f'duration {duration:.2f}s is outside the 18-22s (seed) and 58-62s (v2.7) Last 60 targets')
 if (width, height) != (1080, 1920):
     errors.append(f'resolution is {width}x{height}, expected 1080x1920')
 if fps not in ('30/1', '30'):
