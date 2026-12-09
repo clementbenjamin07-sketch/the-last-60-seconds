@@ -138,7 +138,8 @@
    "b": 1600,
    "t0": 0,
    "t1": 138,
-   "line": "Houston, Tranquility Base here. The Eagle has landed."
+   "line": "Houston, Tranquility Base here. The Eagle has landed.",
+   "hideCaption": true
   },
   {
    "shot": "S18",
@@ -319,7 +320,7 @@
    "first": 1462,
    "line": "Houston, Tranquility Base here. The Eagle has landed.",
    "note": "The Eagle rests on the surface as radio rings cross the sky. Hard cut in at f1462, no crossfade; 8-frame impact shake on the cut.",
-   "hideCaption": false
+   "hideCaption": true
   },
   {
    "id": "S18",

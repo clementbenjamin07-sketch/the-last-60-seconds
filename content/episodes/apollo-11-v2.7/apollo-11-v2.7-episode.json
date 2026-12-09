@@ -212,7 +212,7 @@
   ],
   "shots": [
     {
-      "caption": "The Eagle is descending toward the Moon.",
+      "caption": "July twentieth, nineteen sixty-nine.",
       "id": "S1",
       "key": 12,
       "note": "Extreme close-up of the archive clock rolling toward sixty",
@@ -341,6 +341,7 @@
     },
     {
       "caption": "Houston, Tranquility Base here. The Eagle has landed.",
+      "hideCaption": true,
       "id": "S17",
       "key": 28,
       "note": "The Eagle rests on the surface as radio rings cross the sky. Hard cut in at f1462, no crossfade; 8-frame impact shake on the cut.",
