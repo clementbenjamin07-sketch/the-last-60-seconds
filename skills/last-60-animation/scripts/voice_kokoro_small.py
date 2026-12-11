@@ -39,8 +39,10 @@ trailer shout. Record the choice in episode.json, not in this file.
 import difflib
 import hashlib
 import json
+import os
 import re
 import sys
+from pathlib import Path
 
 import numpy as np
 import soundfile as sf
@@ -70,12 +72,32 @@ if force or meta.get("sig") != sig or not raw_wav.exists() or not raw_words.exis
         y24, _ = sf.read(str(raw_wav), dtype="float32")
         print(f"Reusing existing raw take: {len(y24) / 24000:.2f} s (no Kokoro regeneration)")
     else:
-        from kokoro import KPipeline
+        from kokoro import KModel, KPipeline
 
         print(f"{len(text)} characters to Kokoro-82M (voice {K['voice']}, speed {K['speed']})")
-        pipeline = KPipeline(lang_code=K["lang"])
+        model_dir = os.environ.get("KOKORO_MODEL_DIR")
+        if model_dir:
+            # Production pin: the workflow downloads Kokoro-82M at the
+            # verified commit into this folder. Load config, weights and
+            # the voice pack from those local files only, so an upstream
+            # update cannot silently change the approved voice. Voice
+            # name and speed still come from episode.json, unchanged.
+            root = Path(model_dir)
+            required = [root / "config.json", root / "kokoro-v1_0.pth",
+                        root / "voices" / f"{K['voice']}.pt"]
+            missing = [str(p) for p in required if not p.is_file()]
+            if missing:
+                raise SystemExit(f"Pinned Kokoro files missing: {missing}")
+            model = KModel(repo_id="hexgrad/Kokoro-82M",
+                           config=str(required[0]), model=str(required[1]))
+            pipeline = KPipeline(lang_code=K["lang"],
+                                 repo_id="hexgrad/Kokoro-82M", model=model)
+            voice_arg = str(required[2])
+        else:
+            pipeline = KPipeline(lang_code=K["lang"])
+            voice_arg = K["voice"]
         chunks = []
-        for _, _, audio in pipeline(text, voice=K["voice"], speed=K["speed"]):
+        for _, _, audio in pipeline(text, voice=voice_arg, speed=K["speed"]):
             chunks.append(np.asarray(audio, dtype=np.float32))
         y24 = np.concatenate(chunks) if chunks else np.zeros(0, dtype=np.float32)
         # Kokoro outputs 24 kHz; the kit pipeline is 44.1 kHz.
