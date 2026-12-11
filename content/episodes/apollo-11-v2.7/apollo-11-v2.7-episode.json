@@ -9,125 +9,210 @@
   },
   "edit": [
     {
+      "shot": "S1",
       "at": "f:0",
-      "shot": "S1"
+      "caption": "",
+      "hideCaption": true
     },
     {
+      "shot": "S2",
       "at": "f:69",
-      "shot": "S2"
+      "dip": 8,
+      "caption": "Descending. Fuel nearly gone."
     },
     {
+      "shot": "S3",
       "at": "f:180",
-      "shot": "S3"
+      "dip": 8,
+      "caption": "Here is the rule."
     },
     {
+      "shot": "S3",
+      "at": "f:224",
+      "from": 44,
+      "caption": "Watches the ground."
+    },
+    {
+      "shot": "S4",
       "at": "f:274",
-      "shot": "S4"
+      "dip": 8,
+      "caption": "Armstrong decides."
     },
     {
+      "shot": "S4",
+      "at": "f:316",
+      "from": 42,
+      "caption": "His hands move."
+    },
+    {
+      "shot": "S4",
+      "at": "f:346",
+      "from": 72,
+      "caption": "The brain is fast."
+    },
+    {
+      "shot": "S4",
+      "at": "f:384",
+      "from": 110,
+      "caption": "The fuel is not."
+    },
+    {
+      "shot": "S5",
       "at": "f:416",
-      "shot": "S5"
+      "caption": "An alarm sounds."
     },
     {
+      "shot": "S5",
       "at": "f:450",
-      "shot": "S6"
+      "from": 34,
+      "caption": ""
     },
     {
+      "shot": "S7",
       "at": "f:508",
-      "shot": "S7"
+      "dip": 8,
+      "caption": "Houston says go."
     },
     {
+      "shot": "S7",
+      "at": "f:555",
+      "from": 47,
+      "caption": "Manual control."
+    },
+    {
+      "shot": "S8",
       "at": "f:610",
-      "shot": "S8"
+      "dip": 8,
+      "caption": "A field of boulders."
     },
     {
+      "shot": "S8",
+      "at": "f:681",
+      "from": 71,
+      "caption": "Looking for level ground."
+    },
+    {
+      "shot": "S8",
+      "at": "f:758",
+      "from": 148,
+      "caption": "Aldrin reads the height."
+    },
+    {
+      "shot": "S9",
       "at": "f:807",
-      "shot": "S9"
+      "dip": 8,
+      "caption": "100 feet. Warning light."
     },
     {
+      "shot": "S9",
+      "at": "f:901",
+      "from": 94,
+      "caption": "5% fuel left."
+    },
+    {
+      "shot": "S10",
       "at": "f:955",
-      "shot": "S10"
+      "dip": 8,
+      "caption": "",
+      "hideCaption": true
     },
     {
+      "shot": "S11",
       "at": "f:1071",
-      "shot": "S11"
+      "dip": 8,
+      "caption": "Land or abort."
     },
     {
+      "shot": "S11",
       "at": "f:1163",
-      "shot": "S12"
+      "from": 92,
+      "caption": "No second try."
     },
     {
+      "shot": "S13",
       "at": "f:1210",
-      "shot": "S13"
+      "dip": 10,
+      "caption": "Watched a hundred times."
     },
     {
+      "shot": "S13",
       "at": "f:1287",
-      "shot": "S14"
+      "from": 77,
+      "caption": "I still hold my breath."
     },
     {
+      "shot": "S15",
       "at": "f:1339",
-      "shot": "S15"
+      "dip": 8,
+      "caption": "Land in the rocks — or run dry?"
     },
     {
+      "shot": "S16",
       "at": "f:1429",
-      "shot": "S16"
+      "caption": "Contact light."
     },
     {
+      "shot": "S16",
       "at": "f:1462",
-      "shot": "S17"
+      "from": 33,
+      "caption": "",
+      "hideCaption": true
     },
     {
+      "shot": "S18",
       "at": "f:1600",
-      "shot": "S18"
+      "dip": 10,
+      "caption": "",
+      "hideCaption": true
     }
   ],
   "end": "f:1826",
   "facts": [
     {
       "claim": "Apollo 11 landed on the Moon on July 20, 1969.",
-      "source": "NASA \u2014 Apollo 11",
+      "source": "NASA — Apollo 11",
       "support": "NASA's mission overview records the July 20, 1969 landing and the mission's historical context.",
       "url": "https://www.nasa.gov/mission/apollo-11/"
     },
     {
       "claim": "During the final descent, guidance alarms sounded and Neil Armstrong took manual control of the lunar module.",
-      "source": "NASA \u2014 Apollo 11 Lunar Surface Journal / Flight Journal",
+      "source": "NASA — Apollo 11 Lunar Surface Journal / Flight Journal",
       "support": "The mission transcript and flight journal document the program alarms and Armstrong's switch to manual control. The first alarm heard was 1202, then 1201, then another 1202 (NASA 50-years feature).",
       "url": "https://www.nasa.gov/history/alsj/a11/a11trans.html"
     },
     {
       "claim": "Armstrong maneuvered to avoid a boulder-strewn landing area before touching down.",
-      "source": "NASA \u2014 Apollo 11 mission history",
+      "source": "NASA — Apollo 11 mission history",
       "support": "NASA's account of the final descent describes the crew's need to find a clear landing area and Armstrong's manual flying.",
       "url": "https://www.nasa.gov/mission/apollo-11/"
     },
     {
       "claim": "At about 100 feet, the fuel quantity warning light came on, indicating only 5% fuel remaining, giving about 90 seconds of hover time left. With 60 seconds of fuel remaining, they were down to about 40 feet and dust was obscuring visibility.",
-      "source": "NASA \u2014 50 Years Ago: One Small Step, One Giant Leap",
+      "source": "NASA — 50 Years Ago: One Small Step, One Giant Leap",
       "support": "NASA's account gives the 100-foot warning, the 5% figure, the 90-second hover figure, and the 60-second call at about 40 feet.",
       "url": "https://www.nasa.gov/feature/50-years-ago-one-small-step-one-giant-leap"
     },
     {
       "claim": "Houston called '60 seconds' then '30 seconds' of fuel left before a mandatory abort, and Armstrong shut down the engine with about 20 seconds' worth of fuel remaining in real-time terms.",
-      "source": "Scientific American \u2014 For Neil Armstrong, the First Moon Walker, It Was All about Landing the Eagle",
+      "source": "Scientific American — For Neil Armstrong, the First Moon Walker, It Was All about Landing the Eagle",
       "support": "The account records the 60-second and 30-second calls, and the engine shutdown with about 20 seconds' worth remaining. The calls counted down to the Bingo call: land in 20 seconds or abort (ALSJ transcript annotation).",
       "url": "https://www.scientificAmerican.com/article/neil-armstrong-apollo-11/"
     },
     {
       "claim": "Mission Control thought at landing there were just 17 seconds of fuel left. Post-mission analysis showed sloshing caused an inaccurate gauge reading. Eagle actually had about 45 seconds of fuel left when it touched down.",
-      "source": "Lunar and Planetary Institute \u2014 Apollo 11 Mission",
+      "source": "Lunar and Planetary Institute — Apollo 11 Mission",
       "support": "LPI records the 17-second real-time estimate, the sloshing explanation, and the post-mission 45-second figure. Do not present the 45-second figure as a call heard at the time.",
       "url": "https://www.lpi.usra.edu/lunar/missions/apollo/apollo_11/"
     },
     {
       "claim": "The radio call was: 'Houston, Tranquility Base here. The Eagle has landed.'",
-      "source": "NASA \u2014 Apollo 11 transcript",
+      "source": "NASA — Apollo 11 transcript",
       "support": "The call appears in the mission transcript at touchdown.",
       "url": "https://www.nasa.gov/history/alsj/a11/a11trans.html"
     },
     {
       "claim": "During the descent Aldrin called out altitude readings to Armstrong as the lunar module descended.",
-      "source": "NASA \u2014 Apollo 11 Lunar Surface Journal / Flight Journal",
+      "source": "NASA — Apollo 11 Lunar Surface Journal / Flight Journal",
       "support": "The mission transcript records Aldrin's altitude and velocity callouts during the final descent. The v2.1 script paraphrases these callouts; it does not quote a specific altitude figure.",
       "url": "https://www.nasa.gov/history/alsj/a11/a11trans.html"
     }
@@ -212,150 +297,119 @@
   ],
   "shots": [
     {
-      "caption": "July twentieth, nineteen sixty-nine.",
       "id": "S1",
-      "key": 12,
-      "note": "Extreme close-up of the archive clock rolling toward sixty",
-      "set": "chronarium-clock",
-      "size": "macro"
-    },
-    {
-      "caption": "The Eagle is descending toward the Moon.",
-      "id": "S2",
-      "key": 20,
-      "note": "The Archivist opens a vertical archive slot labeled 20 JUL 1969",
-      "set": "chronarium",
-      "size": "wide"
-    },
-    {
-      "caption": "Here is the rule.",
-      "id": "S3",
-      "key": 18,
-      "note": "Cyan diagram: computer watches ground, Armstrong decides, hands move",
-      "set": "chronarium-schematic",
-      "size": "schematic"
-    },
-    {
-      "caption": "His hands move.",
-      "id": "S4",
-      "key": 18,
-      "note": "An original silhouetted hand rests on the control switch, not yet moving",
-      "set": "manual-control",
-      "size": "close"
-    },
-    {
-      "caption": "An alarm sounds.",
-      "id": "S5",
-      "key": 24,
-      "note": "Tight shot of the Eagle against black sky, cratered horizon out of frame; red program-alarm light flashing at panel edge (shock cut, 34 frames \u2014 reads in one glance)",
-      "set": "moon-descent",
-      "size": "close"
-    },
-    {
-      "caption": "Twelve-oh-two. Twelve-oh-one.",
-      "id": "S6",
-      "key": 14,
-      "note": "A program alarm lights on the guidance panel",
-      "set": "guidance-console",
-      "size": "insert"
-    },
-    {
-      "caption": "Armstrong takes manual control.",
-      "id": "S7",
-      "key": 18,
-      "note": "An original silhouetted hand pulls the control switch",
-      "set": "manual-control",
-      "size": "close"
-    },
-    {
-      "caption": "Below him, a field of boulders.",
-      "id": "S8",
-      "key": 22,
-      "note": "The module's shadow sweeps across a field of boulders",
-      "set": "boulder-field",
-      "size": "high-wide"
-    },
-    {
-      "caption": "Five percent fuel left.",
-      "id": "S9",
-      "key": 16,
-      "note": "Fuel gauge needle falling to 5 percent, warning light on",
-      "set": "fuel-gauge",
-      "size": "macro"
-    },
-    {
-      "caption": "Then sixty. Then thirty.",
-      "id": "S10",
-      "key": 18,
-      "note": "Fuel schematic: 90, then 60, then 30, in amber turning to red",
-      "set": "fuel-schematic",
-      "size": "schematic"
-    },
-    {
-      "caption": "At thirty seconds, the rule is land or abort.",
-      "id": "S11",
-      "key": 22,
-      "note": "The descent engine pushes a bright plume toward the lunar dust; the dust is shown, not spoken (the line \"The engine stirs dust.\" was cut in v2.3)",
-      "set": "engine-dust",
-      "size": "low-wide"
-    },
-    {
-      "caption": "There is no second try.",
-      "id": "S12",
-      "key": 18,
-      "note": "Dust haze, rocks sticking up through it as reference points",
-      "set": "dust-haze",
-      "size": "close"
-    },
-    {
-      "caption": "I have watched this landing a hundred times.",
-      "id": "S13",
-      "key": 24,
-      "note": "The Archivist, waist-up, timer still visible, face the brightest shape",
-      "set": "chronarium",
-      "size": "medium"
-    },
-    {
-      "caption": "I still hold my breath here.",
-      "id": "S14",
-      "key": 18,
-      "note": "Close-up of the Archivist's eyes, holding his breath",
-      "set": "chronarium",
-      "size": "close"
-    },
-    {
-      "caption": "Land in the rocks, or keep flying and run dry?",
-      "id": "S15",
+      "caption": "",
+      "hideCaption": true,
       "key": 30,
-      "note": "The boulder field below, held for 0.48 seconds with tick only, no narration",
+      "size": "macro",
+      "set": "chronarium-clock",
+      "note": "v2.8: archive clock, hand sweeping, tick dots lighting; caption hidden — the clock face carries the date"
+    },
+    {
+      "id": "S2",
+      "caption": "Descending. Fuel nearly gone.",
+      "key": 55,
+      "size": "wide",
+      "set": "chronarium",
+      "note": "v2.8: Archivist silhouette steps in, arm rises to point at the Moon in the slot, then braces on the slot frame; Moon descends inside the slot, columns parallax"
+    },
+    {
+      "id": "S3",
+      "caption": "Here is the rule.",
+      "key": 80,
+      "size": "schematic",
+      "set": "chronarium-schematic",
+      "note": "v2.8: cyan schematic, pulse travels the links, ground line draws; in-scene title labels removed (narration says them)"
+    },
+    {
+      "id": "S4",
+      "caption": "Armstrong decides.",
+      "key": 60,
+      "size": "close",
+      "set": "manual-control",
+      "note": "v2.8: hand hovers and trembles over the switch, glow pulses on 'brain is fast' / 'fuel is not'; MANUAL CONTROL label removed"
+    },
+    {
+      "id": "S5",
+      "caption": "An alarm sounds.",
+      "key": 70,
+      "size": "close",
+      "set": "moon-descent",
+      "note": "v2.8 MERGE S5+S6 (13.85-16.93s): wide Eagle, alarm light flashing, push-in settles before 'Twelve-oh-two' (15.12s) into the guidance console; 1202 lights on its word, then 1201; caption clears so the codes carry it"
+    },
+    {
+      "id": "S7",
+      "caption": "Houston says go.",
+      "key": 60,
+      "size": "close",
+      "set": "manual-control",
+      "note": "v2.8: hand pulls the switch with camera push and snap glow"
+    },
+    {
+      "id": "S8",
+      "caption": "A field of boulders.",
+      "key": 160,
+      "size": "high-wide",
       "set": "boulder-field",
-      "size": "high-wide"
+      "note": "v2.8: long hold with event chain — shadow sweep, boulder parallax, Eagle drift, height tape appears in the pause after 'ground' (24.84-25.28s) and its marker drops through 'Aldrin reads the height' (no numerals: the script quotes no figure)"
     },
     {
-      "caption": "Contact light.",
+      "id": "S9",
+      "caption": "100 feet. Warning light.",
+      "key": 80,
+      "size": "macro",
+      "set": "fuel-gauge",
+      "note": "v2.8: needle falls to 5%, badge gated on warning state, needle vibrates once warning is on; FUEL QUANTITY label removed"
+    },
+    {
+      "id": "S10",
+      "caption": "",
+      "hideCaption": true,
+      "key": 105,
+      "size": "schematic",
+      "set": "fuel-schematic",
+      "note": "v2.8: 90/60/30 pop as they light on their words; caption and SECONDS OF HOVER label removed — the numbers are the text"
+    },
+    {
+      "id": "S11",
+      "caption": "Land or abort.",
+      "key": 80,
+      "size": "low-wide",
+      "set": "engine-dust",
+      "note": "v2.8 MERGE S11+S12 (35.71-40.34s): plume push-in deepens in the pause after 'abort', continuous descent into the dust haze, rounded rocks emerge as reference points, Eagle fades into the haze"
+    },
+    {
+      "id": "S13",
+      "caption": "Watched a hundred times.",
+      "key": 45,
+      "size": "medium",
+      "set": "chronarium",
+      "note": "v2.8 MERGE S13+S14 (40.34-44.63s): waist-up face reveal, Archivist braces/reaches, slow push to the eyes close-up across the pause after 'times'; eyes still behind the sunglasses, held breath"
+    },
+    {
+      "id": "S15",
+      "caption": "Land in the rocks — or run dry?",
+      "key": 45,
+      "size": "high-wide",
+      "set": "boulder-field",
+      "note": "v2.8: boulder field, Eagle descending through dust, shadow sweeping; held 0.48s with tick only after the question"
+    },
+    {
       "id": "S16",
-      "key": 12,
-      "note": "A contact probe reaches the surface and the blue light snaps on. Hard cut to S17 at f1462, no crossfade \u2014 'light' ends exactly where 'Houston' begins (0.00 s gap).",
+      "caption": "Contact light.",
+      "key": 100,
+      "size": "macro",
       "set": "contact-light",
-      "size": "macro"
+      "note": "v2.8 MERGE S16+S17 (47.64-53.34s): macro probe, blue light on 'Contact' (47.88s), dust ring, pull back to the wide Eagle as it settles on the impact cue (f1462), radio rings per clause (Houston / Tranquility / landed), title card kept, rail red at T-10 inside the shot; CONTACT LIGHT label removed"
     },
     {
-      "caption": "Houston, Tranquility Base here. The Eagle has landed.",
-      "hideCaption": true,
-      "id": "S17",
-      "key": 28,
-      "note": "The Eagle rests on the surface as radio rings cross the sky. Hard cut in at f1462, no crossfade; 8-frame impact shake on the cut.",
-      "set": "tranquility",
-      "size": "wide"
-    },
-    {
-      "caption": "The Moon is no longer unreachable.",
-      "hideCaption": true,
       "id": "S18",
-      "key": 18,
-      "note": "The Archivist closes the archive; the show mark resolves",
+      "caption": "",
+      "hideCaption": true,
+      "key": 120,
+      "size": "title",
       "set": "chronarium-end",
-      "size": "title"
+      "note": "v2.8: Archivist pulls the archive slot closed through 'unreachable' (ends 55.64s), show mark resolves as 'because one man chose' begins, slow push, CONTACT held for the final 0.88s"
     }
   ],
   "slug": "apollo-11-v2.7",
@@ -460,6 +514,6 @@
       "speed": 0.9,
       "voice": "am_michael"
     },
-    "note": "v2.7: am_michael (American male), the chosen Archivist voice \u2014 a 2-word trim of the fact-fixed v2.6 (which failed duration by 0.31 s: raw 64.03 s, tightened 62.31 s; am_michael at 160 words kept landing 62.2-62.3 s, so the overshoot was systematic). Beat 1: 'with its fuel now nearly gone' -> 'with its fuel nearly gone' (drop 'now'; 17 -> 16 words). Beat 3: 'Aldrin reads the height aloud.' -> 'Aldrin reads the height.' (drop 'aloud'; 30 -> 29 words). Both cuts are adverbs only \u2014 no fact loss, no change to the Choice line or closing line. 158 words total, speed 0.9, same gentler gaps. Do not use ElevenLabs free for a published episode \u2014 it has no commercial rights."
+    "note": "v2.7: am_michael (American male), the chosen Archivist voice — a 2-word trim of the fact-fixed v2.6 (which failed duration by 0.31 s: raw 64.03 s, tightened 62.31 s; am_michael at 160 words kept landing 62.2-62.3 s, so the overshoot was systematic). Beat 1: 'with its fuel now nearly gone' -> 'with its fuel nearly gone' (drop 'now'; 17 -> 16 words). Beat 3: 'Aldrin reads the height aloud.' -> 'Aldrin reads the height.' (drop 'aloud'; 30 -> 29 words). Both cuts are adverbs only — no fact loss, no change to the Choice line or closing line. 158 words total, speed 0.9, same gentler gaps. Do not use ElevenLabs free for a published episode — it has no commercial rights."
   }
 }

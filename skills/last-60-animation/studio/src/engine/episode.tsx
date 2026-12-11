@@ -19,6 +19,8 @@ export type Seg = {
   look?: string; // a named episode look (alarm, freeze...) the episode defines: grade + overlay while it runs
   line?: string; // the words spoken over it (for the storyboard)
   hideCaption?: boolean;
+  dipIn?: number; // softened join: picture dips toward black over this many frames at the segment start
+  dipOut?: number; // ...and over this many frames at its end (plan.py sets both from an edit entry's "dip")
 };
 export type ShotInfo = { id: string; size: string; key: number; len: number; first: number; line?: string; note?: string; hideCaption?: boolean };
 export type Fx = { f: number; kind: 'flash' | 'shake'; color?: string; o?: number; len?: number; amp?: number };
@@ -123,6 +125,11 @@ export const Episode: React.FC<EpisodeProps> = ({ timeline: tl, shots, looks = {
   const def = run ? looks[run.look] : undefined;
   const lv = run ? Math.min(clamp((f - run.a + 1) / 2), clamp((run.b - f) / 2)) : 0;
   const jitter = def?.jitter && lv > 0 ? Math.sin(f * 13.7) * def.jitter * lv : 0;
+  // Softened join: a dip toward black across the cut, half on each segment. The overlay (rail,
+  // captions) stays above it, so the countdown never blinks. Peak is 0.8, never full black.
+  const dipInO = seg.dipIn && f - seg.a < seg.dipIn ? 1 - (f - seg.a + 1) / (seg.dipIn + 1) : 0;
+  const dipOutO = seg.dipOut && seg.b - f <= seg.dipOut ? (seg.dipOut - (seg.b - f) + 1) / (seg.dipOut + 1) : 0;
+  const dip = Math.max(dipInO, dipOutO);
   const { flash, x, y } = fxAt(tl, f);
   const A = tl.audio;
   return (
@@ -130,6 +137,7 @@ export const Episode: React.FC<EpisodeProps> = ({ timeline: tl, shots, looks = {
       <AbsoluteFill style={{ transform: `translate(${x + jitter}px, ${y}px) scale(${x || y ? 1.02 : 1})`, filter: def?.grade && lv > 0 ? def.grade(lv) : undefined }}>
         <ShotFrame>{Shot ? <Shot t={clockAt(seg, f)} len={info?.len ?? seg.b - seg.a} f={f} /> : null}</ShotFrame>
       </AbsoluteFill>
+      {dip > 0 ? <AbsoluteFill style={{ backgroundColor: '#02050A', opacity: dip }} /> : null}
       <Grade f={f} grain={grain} vignette={vignette} />
       <Last60Overlay f={f} fps={tl.fps} countdown={tl.countdown} line={seg.hideCaption ? undefined : seg.line} />
       {def?.Overlay && run ? (

@@ -10,6 +10,13 @@ An edit entry:  {"shot": "S4", "at": "homework", "look": "copy"}
   reverse  true plays the shot's clock backwards, from where it was last seen ("from") to "to" (default 0)
   from     the shot's clock at the cut (default 0 forward)
   look     an optional episode look: grade and overlay while it runs
+  caption  display caption for this segment, overriding the spoken words ("" shows none). A long or
+           merged shot can be split into caption segments — same shot, "from" continuing its clock —
+           so the caption changes on a word boundary without a visual cut.
+  hideCaption  per-segment override of the shot's hideCaption
+  dip      softened join into this segment: dip the picture toward black over this many frames,
+           half on the outgoing segment, half on this one (the overlay never dips). Omit for a
+           hard cut. Keep the dip inside the pause between words so it eats no word.
 The episode ends `tail` seconds (default 0.9) after the last word, or at "end": "<cue>".
 """
 import statistics, sys
@@ -68,11 +75,17 @@ for k, e in enumerate(ep['edit']):
     line = ' '.join(w['w'] + w.get('p', '').strip() for w in words if a <= round(w['s'] * FPS) + LEAD < b)
     if not line:
         line = shots[e['shot']].get('caption', '')
+    if 'caption' in e:
+        line = e['caption']
     seg = {'shot': e['shot'], 'a': a, 'b': b, 't0': t0, 't1': t1, 'line': line}
-    if shots[e['shot']].get('hideCaption'):
+    if e.get('hideCaption', shots[e['shot']].get('hideCaption')):
         seg['hideCaption'] = True
     if e.get('look'):
         seg['look'] = e['look']
+    if e.get('dip') and segments:
+        half = max(1, round(e['dip'] / 2))
+        seg['dipIn'] = half
+        segments[-1]['dipOut'] = half
     segments.append(seg)
 
 ids = list(dict.fromkeys(s['shot'] for s in segments))
