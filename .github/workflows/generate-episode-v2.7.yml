@@ -15,7 +15,7 @@
 #   (see WORKFLOW-TWEAKS-V2.7.md, open item A). If the composition files
 #   are missing, the preflight step fails with a clear message instead
 #   of silently producing something else.
-# - Default mode is stills-only: the first run produces the 18 storyboard
+# - Default mode is stills-only: the first run produces the 14 storyboard
 #   stills and stops, for Muse AI + human review, before any full render.
 #
 # No secrets are required by this workflow. Nothing in it reads
@@ -40,7 +40,7 @@ on:
         required: true
         default: "apollo-11-v2.7"
       mode:
-        description: "stills-only renders the 18 storyboard stills and stops; full-render also renders the 1826-frame master"
+        description: "stills-only renders the 14 storyboard stills and stops; full-render also renders the 1826-frame master"
         required: true
         default: "stills-only"
         type: choice
@@ -222,7 +222,7 @@ jobs:
             ../.claude/skills/last-60-animation/scripts/plan.py \
             "$EPISODE"
 
-      - name: Render the 18 storyboard stills
+      - name: Render the 14 storyboard stills
         env:
           EPISODE: ${{ inputs.episode }}
         run: |
@@ -230,22 +230,19 @@ jobs:
           # composition (stills.mjs --frames renders exact frames of
           # the film; the Board composition is a separate one-frame-
           # per-shot gate — see WORKFLOW-TWEAKS-V2.7.md).
-          # Midpoints of the v2.7 edit list (f:0, 69, 180, 274, 416,
-          # 450, 508, 610, 807, 955, 1071, 1163, 1210, 1287, 1339, 1429,
-          # 1462, 1600, end f:1826), verified against
-          # apollo-11-v2.7-storyboard.md — do not guess these:
-          #   S1 f34, S2 f124, S3 f227, S4 f345, S5 f433, S6 f479,
-          #   S7 f559, S8 f708, S9 f881, S10 f1013, S11 f1117,
-          #   S12 f1186, S13 f1248, S14 f1313, S15 f1384, S16 f1445,
-          #   S17 f1531, S18 f1713.
+          # Midpoints of the v2.8 edit list (14 shots, end f:1826) —
+          # do not guess these:
+          #   S1 f34, S2 f124, S3 f260, S4 f345, S5 f486, S7 f559,
+          #   S8 f770, S9 f881, S10 f1060, S11 f1151, S13 f1255,
+          #   S15 f1384, S16 f1514, S18 f1713.
           # Full resolution (--scale 1.0 = 1080x1920). If any of these
           # frames changes with the edit list, recompute the midpoints
           # from the storyboard, do not keep stale numbers.
           cd last-60-channel/last-60-studio
           node ../.claude/skills/last-60-animation/scripts/stills.mjs \
             "$EPISODE" --frames \
-            34 124 227 345 433 479 559 708 881 1013 1117 1186 \
-            1248 1313 1384 1445 1531 1713 \
+            34 124 260 345 486 559 770 881 1060 1151 1255 \
+            1384 1514 1713 \
             --scale 1.0
           ls -l "out/$EPISODE/frames/"
 
@@ -369,4 +366,3 @@ jobs:
             last-60-channel/last-60-studio/out/${{ inputs.episode }}/report.json
           if-no-files-found: warn
           retention-days: 14
-          
