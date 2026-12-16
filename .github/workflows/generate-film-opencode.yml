@@ -1,0 +1,90 @@
+# .github/workflows/generate-film-opencode.yml
+# OpenCode (free model) does the generation work inside GitHub Actions.
+# Muse plans/sets up/reviews; Benjamin approves. Nothing here publishes.
+name: Generate Film (OpenCode worker)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "probe = prove free model works headless; film = build the episode"
+        type: choice
+        options: [probe, test10, film]
+        default: probe
+      model:
+        description: "OpenCode free model (swap when it rotates)"
+        type: string
+        default: "opencode/deepseek-v4.1-flash-free"
+      job:
+        description: "Job brief path in repo"
+        type: string
+        default: "jobs/bag-by-the-door-3min.md"
+
+permissions:
+  contents: read
+
+jobs:
+  worker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install system tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg espeak-ng > /dev/null
+          ffmpeg -version | head -1
+
+      - name: Install OpenCode CLI (v2)
+        run: |
+          npm install --global @opencode/cli
+          opencode --version
+
+      - name: Probe — free model headless check
+        if: inputs.mode == 'probe'
+        timeout-minutes: 15
+        run: |
+          opencode run --standalone --auto --archived \
+            --model "${{ inputs.model }}" \
+            "Create a file named probe-report.md in the current directory containing: the model you are, today's date, the Node and ffmpeg versions on this machine (run the commands to check), and one sentence confirming you can write files and run shell commands. Then print the file contents."
+          test -s probe-report.md
+          cat probe-report.md
+
+      - name: Test10 — free model generates a 10-second video
+        if: inputs.mode == 'test10'
+        timeout-minutes: 90
+        run: |
+          mkdir -p out
+          opencode run --standalone --auto --archived \
+            --model "${{ inputs.model }}" \
+            "Generate a complete 10-second motivational animated video and save it as out/test10.mp4. Spec: 1920x1080 landscape, 30fps, exactly 10 seconds, H.264 video with AAC audio. Scene: pre-dawn room in deep teal, a packed gym bag by a door catching warm amber light, a timer counting up from 00:00 to 00:10, the door opens into morning light near the end, and one held line of text: Just the door. Just today. Sound: soft ticking and a gentle piano/pad tone, synthesised yourself. Use Remotion with code-drawn SVG animation if practical, otherwise any open tools available on this runner (ffmpeg, Python). The character/object must move smoothly, not a static image. Verify the result with ffprobe (duration, resolution, fps, codecs) and write the ffprobe output plus a short note on how you made it into out/test10-report.md. Do not publish anything. If you fail, write what failed and what you tried into out/test10-report.md instead of faking a video."
+          ls -lh out/
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate out/test10.mp4 || true
+
+      - name: Film — OpenCode worker builds the episode from the job brief
+        if: inputs.mode == 'film'
+        run: |
+          opencode run --standalone --auto --archived \
+            --model "${{ inputs.model }}" \
+            -f "${{ inputs.job }}" \
+            "Follow the attached job brief exactly. You are the generation worker: write/extend the episode code, generate voice and music, render the stills contact sheet first and inspect it, fix problems, then render the full master and run the QC checks in the brief. Put deliverables in out/ (master mp4, stills contact sheet png, qc report md). Do not publish anything. If a step fails, write what failed and what you tried into out/qc-report.md instead of faking results."
+
+      - name: Upload artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: opencode-worker-${{ inputs.mode }}-${{ github.run_number }}
+          path: |
+            probe-report.md
+            out/
+          if-no-files-found: warn
+          retention-days: 14
