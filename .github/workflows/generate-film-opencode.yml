@@ -9,7 +9,7 @@ on:
       mode:
         description: "probe = prove free model works headless; film = build the episode"
         type: choice
-        options: [probe, test10, film]
+        options: [probe, author, test10, stick15, film]
         default: probe
       model:
         description: "OpenCode free model (swap when it rotates)"
@@ -38,7 +38,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install system tools
+      - name: Install system tools (render modes only)
+        if: inputs.mode == 'test10' || inputs.mode == 'stick15' || inputs.mode == 'film'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg espeak-ng > /dev/null
@@ -55,9 +56,20 @@ jobs:
         run: |
           opencode run --standalone --auto --archived \
             --model "${{ inputs.model }}" \
-            "Create a file named probe-report.md in the current directory containing: the model you are, today's date, the Node and ffmpeg versions on this machine (run the commands to check), and one sentence confirming you can write files and run shell commands. Then print the file contents."
+            "Create a file named probe-report.md in the current directory containing: the model you are, today's date, the Node and Python versions on this machine (run the commands to check), and one sentence confirming you can write files and run shell commands. Then print the file contents."
           test -s probe-report.md
           cat probe-report.md
+
+      - name: Author — free model drafts the animation skill
+        if: inputs.mode == 'author'
+        timeout-minutes: 120
+        run: |
+          mkdir -p out
+          opencode run --standalone --auto --archived \
+            --model "${{ inputs.model }}" \
+            -f "${{ inputs.job }}" \
+            "Follow the attached job brief exactly. You are authoring a reusable animation production skill, not a video. Read the existing skill in this repo first, then write every output file the brief lists, copy the finished tree to out/video-studio/, and write out/author-report.md with the file list, line counts, and your self-check against the brief. Do not commit, do not publish anything. If a step fails, write what failed and what you tried into out/author-report.md instead of faking a skill."
+          ls -R out/
 
       - name: Test10 — free model generates a 10-second video
         if: inputs.mode == 'test10'
@@ -69,6 +81,17 @@ jobs:
             "Generate a complete 10-second motivational animated video and save it as out/test10.mp4. Spec: 1920x1080 landscape, 30fps, exactly 10 seconds, H.264 video with AAC audio. Scene: pre-dawn room in deep teal, a packed gym bag by a door catching warm amber light, a timer counting up from 00:00 to 00:10, the door opens into morning light near the end, and one held line of text: Just the door. Just today. Sound: soft ticking and a gentle piano/pad tone, synthesised yourself. Use Remotion with code-drawn SVG animation if practical, otherwise any open tools available on this runner (ffmpeg, Python). The character/object must move smoothly, not a static image. Verify the result with ffprobe (duration, resolution, fps, codecs) and write the ffprobe output plus a short note on how you made it into out/test10-report.md. Do not publish anything. If you fail, write what failed and what you tried into out/test10-report.md instead of faking a video."
           ls -lh out/
           ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate out/test10.mp4 || true
+
+      - name: Stick15 — free model generates a 15-second stickman story short
+        if: inputs.mode == 'stick15'
+        timeout-minutes: 120
+        run: |
+          mkdir -p out
+          opencode run --standalone --auto --archived \
+            --model "${{ inputs.model }}" \
+            "Generate a complete 15-second vertical stickman story short and save it as out/stick15.mp4. Spec: 1080x1920, 30fps, exactly 15 seconds, H.264 video with AAC audio. Style: original white ball-head stickman hero with thin stick limbs, simple drawn face, recognisable outfit (teal cap, amber hoodie), flat 2D cartoon characters in a soft stylised world with warm light. Big bold 1-2 word captions, white with black outline, lower centre, changing with the story. Story in 5 shots: (1) hook - a wooden crate labelled FRAGILE, two eyes peek through a crack, caption HE MAILED HIMSELF; (2) flashback - hero stares at a bus fare sign, empty pockets turned out; (3) he climbs into the crate, friend tapes it shut, thumbs up; (4) truck journey, crate tumbles upside down, hero dizzy inside; (5) crate pops open at destination, hero emerges dizzy but proud, final caption SAVED 500 NAIRA. LOST HIS DIGNITY. Sound: synthesised playful music bed plus cartoon sound effects (tape rip, bumps, pop), no narration needed, captions carry the story. Use Remotion with code-drawn SVG if practical, otherwise open tools on this runner. Smooth character movement, squash and stretch, expressive faces, purposeful camera push-ins. Keep the hero identical in every shot. Verify with ffprobe and write ffprobe output plus how you made it into out/stick15-report.md. Do not publish anything. If you fail, write what failed into out/stick15-report.md instead of faking a video."
+          ls -lh out/
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate out/stick15.mp4 || true
 
       - name: Film — OpenCode worker builds the episode from the job brief
         if: inputs.mode == 'film'
